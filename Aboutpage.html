@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+
+    <link rel="stylesheet" href="design.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="HOME.html" class="logo">NutriDRR</a>
+    <nav>
+        <a href="HOME.html">Home</a>
+        <a href="Aboutpage.html">About</a>
+        <a href="placeholder1.html">Nutrition Hub</a>
+        <a href="placeholder2.html" class="btn-light">Contact</a>
+    </nav>
+</header>
+
+<!-- ABOUT SECTION -->
+<section class="about-container">
+
+    <h1 class="about-title">About Our Portal</h1>
+
+    <p class="about-text">
+        The <strong>Community Nutrition and Disaster Risk Reduction Information Portal</strong> is a free and easy-to-use platform designed to help people stay healthy, safe, and prepared for emergencies.
+        In today’s world, disasters like floods, earthquakes, typhoons, and health problems can happen anytime. At the same time, many people also struggle with proper nutrition and healthy living.
+        This website brings both important topics together in one place so everyone can learn and take action.
+    </p>
+
+    <p class="about-text">
+        Our goal is simple: <strong>to help save lives through knowledge</strong>.
+        We believe that when people understand what to eat and how to prepare for disasters, communities become stronger and safer.
+    </p>
+
+    <!-- ========================= -->
+    <!-- 🌐 SYSTEM OVERVIEW -->
+    <!-- ========================= -->
+    <div class="about-box">
+        <h2>System Overview</h2>
+
+        <p class="about-text">
+            This platform integrates <strong>real-time disaster monitoring</strong> and 
+            <strong>community health awareness</strong> into one unified system.
+            It is designed to simulate early warning capabilities used in modern disaster response systems.
+        </p>
+
+        <p class="about-text">
+            The system collects live data from global sources such as earthquake feeds and disaster news updates,
+            then processes them into a simple risk classification system for easier community understanding.
+        </p>
+    </div>
+
+    <!-- ========================= -->
+    <!-- 📊 FEATURES -->
+    <!-- ========================= -->
+    <div class="about-box">
+        <h2>Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Live Earthquake Tracking</h3>
+                <p>Displays real-time seismic activity using global USGS data feed.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Disaster News Monitoring</h3>
+                <p>Aggregates global disaster-related news for situational awareness.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Risk Level Classification</h3>
+                <p>Automatically classifies areas into LOW, MODERATE, or HIGH risk.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Location-Based Analysis</h3>
+                <p>Allows users to search any city and view localized hazard information.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================= -->
+    <!-- ⚠️ RISK GUIDE -->
+    <!-- ========================= -->
+    <div class="about-box">
+        <h2> Risk Level Guide</h2>
+
+        <ul class="risk-list">
+            <li><span class="green">🟢 LOW RISK</span> — No recent significant disaster activity detected</li>
+            <li><span class="yellow">🟡 MODERATE RISK</span> — Minor seismic or weather disturbances detected nearby</li>
+            <li><span class="red">🔴 HIGH RISK</span> — Strong or multiple disaster events detected in the area</li>
+        </ul>
+    </div>
+
+    <!-- ========================= -->
+    <!-- 📍 DISASTER MONITORING ZONE -->
+    <!-- ========================= -->
+    <div class="about-box">
+        <h2>Disaster Monitoring Zone</h2>
+
+        <!-- SEARCH BAR -->
+        <div class="map-search">
+            <input type="text" id="locationSearch" placeholder="Search city (e.g. Batangas City)">
+            <button onclick="searchLocation()">Search</button>
+        </div>
+
+        <div class="map-container">
+            <iframe 
+                id="mapFrame"
+                src="https://maps.google.com/maps?q=Quezon%20City%20Hall&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy">
+            </iframe>
+
+            <div class="map-label" id="mapLabel">
+                📍 Quezon City
+            </div>
+
+            <button class="map-info-btn" onclick="showLocationInfo()">
+                View Alerts
+            </button>
+        </div>
+
+        <!-- ALERT BOX -->
+        <div id="locationInfo" class="info-box">
+            <h3>⚠ Community Alerts</h3>
+            <p id="alertText">No current disasters reported.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SCRIPT -->
+<!-- ========================= -->
+<script>
+async function searchLocation() {
+    const input = document.getElementById("locationSearch").value.trim();
+    if (!input) return;
+
+    const lowerInput = input.toLowerCase();
+
+    document.getElementById("mapFrame").src =
+        `https://maps.google.com/maps?q=${encodeURIComponent(input)}&t=&z=12&output=embed`;
+
+    document.getElementById("mapLabel").innerText = "📍 " + input;
+
+    const alertBox = document.getElementById("alertText");
+    alertBox.innerHTML = " Fetching LIVE disaster data...";
+
+    let alerts = [];
+    let riskScore = 0;
+
+    // 🌍 EARTHQUAKES
+    try {
+        const res = await fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson");
+        const data = await res.json();
+
+        let found = false;
+
+        data.features.forEach(eq => {
+            const place = eq.properties.place.toLowerCase();
+            const mag = eq.properties.mag;
+
+            if (place.includes(lowerInput)) {
+                alerts.push(` LIVE Earthquake M${mag} — ${eq.properties.place}`);
+                riskScore += mag;
+                found = true;
+            }
+        });
+
+        if (!found) alerts.push(" No nearby earthquakes in last 24 hours.");
+
+    } catch (e) {
+        alerts.push("⚠️ Earthquake feed unavailable.");
+    }
+
+    // 📰 NEWS
+    try {
+        const res = await fetch("https://news.google.com/rss/search?q=typhoon+flood+earthquake+disaster&hl=en-PH&gl=PH&ceid=PH:en");
+
+        const text = await res.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, "text/xml");
+
+        const items = xml.querySelectorAll("item");
+
+        let count = 0;
+        items.forEach(item => {
+            if (count < 3) {
+                alerts.push("📰 " + item.querySelector("title").textContent);
+                count++;
+            }
+        });
+
+    } catch (e) {
+        alerts.push("⚠️ News feed unavailable.");
+    }
+
+    // ⚠️ RISK LEVEL
+    let riskLevel = "🟢 LOW RISK";
+    if (riskScore > 5) riskLevel = "🟡 MODERATE RISK";
+    if (riskScore > 10) riskLevel = "🔴 HIGH RISK ALERT";
+
+    alerts.unshift("⚠️ LIVE Risk Level: " + riskLevel);
+
+    alertBox.innerHTML = alerts.join("<br><br>");
+}
+
+function showLocationInfo() {
+    const box = document.getElementById("locationInfo");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+</script>
+<section class="cta">
+
+    <h2>Be Prepared. Stay Informed. Stay Safe.</h2>
+
+    <p>
+        Use this platform to build awareness in nutrition and disaster preparedness for stronger communities.
+    </p>
+
+</section>
+
+</body>
+</html>

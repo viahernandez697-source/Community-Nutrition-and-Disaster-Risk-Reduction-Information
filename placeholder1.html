@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Section</title>
+    <link rel="stylesheet" href="Nutridesign.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="HOME.html" class="logo">NutriDRR</a>
+    <nav>
+        <a href="HOME.html">Home</a>
+        <a href="Aboutpage.html">About</a>
+        <a href="placeholder1.html">Nutrition Hub</a>
+        <a href="placeholder2.html" class="btn-light">Contact</a>
+    </nav>
+</header>
+
+<!-- Content -->
+<section class="hero">
+    <div class="hero-text">
+
+        <h1><b>Nutrition Hub</b></h1>
+
+        <p class="subtext">
+            Track, understand, and improve child nutrition status using BMI insights and health guidance.
+        </p>
+
+        <!-- STATS ROW -->
+        <div class="stats">
+
+            <button class="stat-btn" onclick="openDietTracker()">
+                <span class="icon">🍽️</span>
+                <span>Healthy Diet Tracking</span>
+            </button>
+
+            <button class="stat-btn" onclick="openBMI()">
+                <span class="icon">⚖️</span>
+                <span>BMI Monitoring System</span>
+            </button>
+
+            <button class="stat-btn" onclick="openGrowthPopup()">
+                <span class="icon">📈</span>
+                <span>Growth Awareness</span>
+            </button>
+
+        </div>
+
+        <!-- CARDS -->
+        <div class="nutrition-cards">
+
+            <div class="card">
+                <h3>Balanced Nutrition</h3>
+                <p>Ensure children eat proteins, vegetables, fruits, and healthy carbs daily.</p>
+            </div>
+
+            <div class="card">
+                <h3>Hydration Reminder</h3>
+                <p>Proper water intake improves digestion and brain function.</p>
+            </div>
+
+            <div class="card">
+                <h3>Malnutrition Alert</h3>
+                <p>Early detection prevents long-term health complications.</p>
+            </div>
+
+            <div class="card">
+                <h3>Smart Monitoring</h3>
+                <p>BMI results help guide proper nutrition interventions.</p>
+            </div>
+
+        </div>
+
+<!-- FOOD SECTION -->
+<section class="food-section">
+
+    <h2>Recommended Healthy Foods</h2>
+
+    <p class="food-subtext">
+        Scroll through nutritious foods for better health and growth.
+    </p>
+
+    <div class="food-carousel">
+
+        <!-- LEFT ARROW -->
+        <button class="arrow left-arrow" onclick="scrollFood(-1)">
+            &#10094;
+        </button>
+
+        <!-- FOOD STRIP -->
+        <div class="food-strip" id="foodStrip">
+
+            <div class="food-item">
+                <h3>🍚 Rice</h3>
+                <p>Energy-rich carbohydrate source</p>
+            </div>
+
+            <div class="food-item">
+                <h3>🍗 Chicken</h3>
+                <p>High-quality protein for growth</p>
+            </div>
+
+            <div class="food-item">
+                <h3>🥦 Broccoli</h3>
+                <p>Rich in fiber and vitamins</p>
+            </div>
+
+            <div class="food-item">
+                <h3>🍎 Apple</h3>
+                <p>Boosts immunity and digestion</p>
+            </div>
+
+            <div class="food-item">
+                <h3>🥚 Eggs</h3>
+                <p>Complete protein source</p>
+            </div>
+
+            <div class="food-item">
+                <h3>🐟 Fish</h3>
+                <p>Supports brain and heart health</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT ARROW -->
+        <button class="arrow right-arrow" onclick="scrollFood(1)">
+            &#10095;
+        </button>
+
+    </div>
+</section>
+
+
+<!-- POPUP -->
+<div id="growthPopup" class="popup">
+    <div class="popup-content">
+        
+        <!-- CLOSE BUTTON -->
+        <span class="close" onclick="closeGrowthPopup()">&times;</span>
+
+        <h2>Growth Awareness</h2>
+
+        <p>
+            Growth Awareness helps you understand your progress over time—whether it’s health,
+            productivity, or personal development.
+        </p>
+
+        <ul>
+            <li>Track your improvements daily or weekly</li>
+            <li>Identify habits that help or slow your growth</li>
+            <li>Set realistic goals and monitor achievements</li>
+            <li>Balance health, mindset, and performance</li>
+        </ul>
+
+        <p>
+            Consistency matters more than speed. Small progress every day leads to big results.
+        </p>
+    </div>
+</div>
+
+<div id="dietModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDietTracker()">&times;</span>
+
+        <h2>Meal Balance Checker</h2>
+
+        <p>What best describes your meal?</p>
+
+        <select id="mealType">
+            <option value="">-- Select --</option>
+            <option value="balanced">Balanced meal</option>
+            <option value="carb">Mostly carbs </option>
+            <option value="protein">Mostly protein </option>
+            <option value="fat">Mostly fats </option>
+            <option value="junk">Sugary / Junk food </option>
+        </select>
+
+        <button onclick="checkMeal()">Check Health Score</button>
+
+        <div id="resultBox"></div>
+    </div>
+</div>
+</section>
+
+
+<!-- BMI MODAL -->
+<div id="bmiModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeBMI()">&times;</span>
+
+        <h3><b>BMI CHECKER</b></h3>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="number" id="age" placeholder="Age">
+        <input type="number" id="weight" placeholder="Weight (kg)">
+        <input type="number" id="height" placeholder="Height (cm)">
+
+        <button onclick="checkBMI()" class="btn-light">Check Status</button>
+
+        <p id="result"></p>
+
+    </div>
+</div>
+
+<script>
+function openGrowthPopup() {
+    document.getElementById("growthPopup").style.display = "block";
+}
+
+function closeGrowthPopup() {
+    document.getElementById("growthPopup").style.display = "none";
+}
+
+// optional: click outside closes popup
+window.onclick = function(event) {
+    const popup = document.getElementById("growthPopup");
+    if (event.target === popup) {
+        popup.style.display = "none";
+    }
+}
+</script>
+
+<!-- FOOD + BMI + MODAL JS -->
+<script>
+
+// ===== BMI =====
+function openBMI() {
+    document.getElementById("bmiModal").classList.add("show");
+}
+
+function closeBMI() {
+    document.getElementById("bmiModal").classList.remove("show");
+    document.getElementById("result").innerHTML = "";
+}
+
+window.onclick = function(event) {
+    let modal = document.getElementById("bmiModal");
+    if (event.target === modal) {
+        modal.classList.remove("show");
+    }
+}
+
+function checkBMI() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let weight = document.getElementById("weight").value;
+    let height = document.getElementById("height").value;
+    let result = document.getElementById("result");
+
+    let bmi = weight / ((height / 100) ** 2);
+
+    let status = "";
+
+    if (bmi < 18.5) status = "Underweight";
+    else if (bmi < 25) status = "Normal";
+    else if (bmi < 30) status = "Overweight";
+    else status = "Obese";
+
+    result.innerHTML = `${name} | BMI: ${bmi.toFixed(2)} | ${status}`;
+}
+</script>
+
+<script>
+
+function openDietTracker() {
+    document.getElementById("dietModal").classList.add("show");
+}
+
+function closeDietTracker() {
+    document.getElementById("dietModal").classList.remove("show");
+}
+
+function checkMeal() {
+    let meal = document.getElementById("mealType").value;
+    let result = document.getElementById("resultBox");
+
+    if (!meal) {
+        result.innerHTML = "⚠️ Please select your meal type.";
+        return;
+    }
+
+    let score = 0;
+    let message = "";
+    let tip = "";
+
+    switch (meal) {
+        case "balanced":
+            score = 90;
+            message = "🟢 Excellent! Your meal is well balanced.";
+            tip = "Keep this habit 👍";
+            break;
+
+        case "protein":
+            score = 75;
+            message = "🟡 Good protein intake.";
+            tip = "Add vegetables for balance 🥦";
+            break;
+
+        case "carb":
+            score = 60;
+            message = "🟡 High in carbs.";
+            tip = "Try adding protein or fiber 🍗🥦";
+            break;
+
+        case "fat":
+            score = 50;
+            message = "🟠 High fat meal.";
+            tip = "Try lighter meals next time 🥗";
+            break;
+
+        case "junk":
+            score = 25;
+            message = "🔴 Unhealthy meal.";
+            tip = "Try fruits or home-cooked food 🍎";
+            break;
+    }
+
+    result.innerHTML = `
+        Score: ${score}/100<br>
+        ${message}<br><br>
+        <small>${tip}</small>
+    `;
+}
+</script>
+<script>
+function scrollFood(direction) {
+    const strip = document.getElementById("foodStrip");
+
+    strip.scrollBy({
+        left: direction * 260,
+        behavior: "smooth"
+    });
+}
+</script>
+
+
+<section class="cta">
+
+    <h2>Be Prepared. Stay Informed. Stay Safe.</h2>
+
+    <p>
+        Use this platform to build awareness in nutrition and disaster preparedness for stronger communities.
+    </p>
+
+</section>
+
+</body>
+</html>

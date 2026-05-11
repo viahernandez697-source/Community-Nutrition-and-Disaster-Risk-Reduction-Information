@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback - NutriDRR</title>
+
+<link rel="stylesheet" href="design.css">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+    emailjs.init("tPmerkvjJ4YMFhU_1");
+})();
+</script>
+
+</head>
+
+<body>
+<!-- Navbar -->
+<header class="navbar">
+    <a href="HOME.html" class="logo">NutriDRR</a>
+    <nav>
+        <a href="HOME.html">Home</a>
+        <a href="Aboutpage.html">About</a>
+        <a href="placeholder1.html">Nutrition Hub</a>
+        <a href="placeholder2.html" class="btn-light">Contact</a>
+    </nav>
+</header>
+
+<!-- FEEDBACK SECTION -->
+<section class="about-container">
+
+    <h1 class="about-title">Feedback</h1>
+
+    <p class="about-text">
+        Share your experience using the Community Nutrition and Disaster Risk Reduction Portal.
+        Your feedback will be sent directly to our system administrators.
+    </p>
+
+    <!-- FORM CARD -->
+    <div class="about-box">
+
+        <h2>Send Your Feedback</h2>
+
+        <input type="text" id="user_name" class="input-field" placeholder="Your Name">
+
+        <input type="email" id="user_email" class="input-field" placeholder="Your Email">
+
+        <textarea id="message" class="input-field textarea" placeholder="Write your experience or suggestions..."></textarea>
+
+        <button onclick="sendFeedback()" class="btn-primary">Send Feedback</button>
+
+        <p id="status"></p>
+
+    </div>
+
+</section>
+
+<!-- SCRIPT -->
+<script>
+function sendFeedback() {
+
+    let params = {
+        from_name: document.getElementById("user_name").value,
+        from_email: document.getElementById("user_email").value,
+        message: document.getElementById("message").value
+    };
+
+    document.getElementById("status").innerText = "Sending to website owner...";
+
+    emailjs.send(
+        "service_39r92hm",
+        "template_byfvpbp",
+        params
+    )
+    .then(function(response) {
+
+        document.getElementById("status").innerText =
+        "✅ Sent directly to website owner email!";
+
+        document.getElementById("user_name").value = "";
+        document.getElementById("user_email").value = "";
+        document.getElementById("message").value = "";
+
+    }, function(error) {
+
+        document.getElementById("status").innerText =
+        "❌ Failed to send. Try again.";
+    });
+}
+</script>
+
+<!-- CTA -->
+<section class="cta">
+
+    <h2>Be Prepared. Stay Informed. Stay Safe.</h2>
+
+    <p>
+        Use this platform to build awareness in nutrition and disaster preparedness for stronger communities.
+    </p>
+
+
+</section>
+
+</body>
+</html>
